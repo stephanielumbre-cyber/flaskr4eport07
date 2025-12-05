@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %} Home - FlaskReports {% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Report Management System</h1>
+    <p>
+        Your personal record keeper. Secure, fast, and simple.
+    </p>
+    <div class="actions">
+        <a href="{{ url_for('main.list_records') }}" class="btn">View Records</a>
+        <a href="{{ url_for('main.about') }}" class="btn btn-secondary">Learn More</a>
+    </div>
+</div>
+{% endblock %}

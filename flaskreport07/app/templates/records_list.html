@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{% block title %} All Records {% endblock %}</h1>
+<div class="actions" style="justify-content: flex-end; margin-bottom: 2rem;">
+    <a href="{{ url_for('main.create_record') }}" class="btn">Create a New Record</a>
+</div>
+{% for record in records %}
+<div class="record">
+    <h2>{{ record.title }}</h2>
+    <p>{{ record.content }}</p>
+    <div class="actions" style="justify-content: flex-start; margin-top: 1rem;">
+        <a href="{{ url_for('main.view_record', id=record.id) }}" class="btn">View</a>
+        <a href="{{ url_for('main.edit_record', id=record.id) }}" class="btn btn-secondary">Edit</a>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
